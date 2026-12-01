@@ -1,4 +1,4 @@
-const CACHE='laba-pwa-static-v7-1';
+const CACHE='laba-pwa-static-v7-2';
 const ASSETS=['./manifest.webmanifest','./icon.png','./pwa-icon.svg','./offline.html','./pwa.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('laba-pwa-static-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()])));
